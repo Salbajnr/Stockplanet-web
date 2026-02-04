@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { users, transactions } from "./models/auth";
+import { users, transactions } from "./schema";
 import { createInsertSchema } from "drizzle-zod";
 
 export const insertUserSchema = createInsertSchema(users);
