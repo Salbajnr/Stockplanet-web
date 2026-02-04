@@ -60,7 +60,6 @@ export const api = {
           // Adding funds is safer for history. Let's do "adjustment" amount.
           // Or user might want to just type "500".
           // Let's support "amount" as a delta. "Adjust" usually means change.
-          amount: z.number(),
           description: z.string().optional().default("Admin adjustment"),
         }),
         responses: {
