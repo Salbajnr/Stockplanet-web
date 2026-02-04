@@ -1,0 +1,47 @@
+<parameter name="content">"use client";
+
+import * as React from "react";
+import { useSession } from "next-auth/react";
+import { Loader2 } from "lucide-react";
+import { DashboardHeader } from "@/app/components/DashboardHeader";
+
+export default function DashboardPage() {
+  const { data: session, status } = useSession();
+  const [isClient, setIsClient] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // Get user's display name
+  const userName = React.useMemo(() => {
+    if (session?.user?.name) {
+      return session.user.name;
+    }
+    if (session?.user?.email) {
+      return session.user.email.split("@")[0];
+    }
+    return "User";
+  }, [session]);
+
+  if (status === "loading" || !isClient) {
+    return (
+      <div className="dashboard-loading">
+        <div className="loading-spinner">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+    );
+  }
+
+  return (
+    <div className="dashboard-page">
+      {/* Dashboard Header - Fixed with greeting and notification */}
+      <DashboardHeader userName={userName} />
+
+      {/* Dashboard content - ready for future components */}
+      <div className="dashboard-content-shell">
+        {/* Content will be added here */}
+      </div>
+  );
+}
+</parameter>
