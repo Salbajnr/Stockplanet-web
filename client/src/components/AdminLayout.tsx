@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { AdminSidebar } from "./AdminSidebar";
 import { useAuth } from "@/hooks/use-auth";
 import { useLocation } from "wouter";
@@ -12,6 +12,12 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const { user, isLoading } = useAuth();
   const [_, setLocation] = useLocation();
 
+  useEffect(() => {
+    if (!isLoading && (!user || !(user as any).isAdmin)) {
+      setLocation("/");
+    }
+  }, [user, isLoading, setLocation]);
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -20,12 +26,8 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     );
   }
 
-  // Basic client-side protection. API does real protection.
-  // Assuming user object has isAdmin based on context
   if (!user || !(user as any).isAdmin) {
-    // In a real app we might redirect to / or show 403
-    setLocation("/");
-    return null; 
+    return null;
   }
 
   return (
